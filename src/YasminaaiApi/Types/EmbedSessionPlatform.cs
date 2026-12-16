@@ -4,15 +4,15 @@ using YasminaaiApi.Core;
 
 namespace YasminaaiApi;
 
-[JsonConverter(typeof(QuoteResponseQuotesItemType.QuoteResponseQuotesItemTypeSerializer))]
+[JsonConverter(typeof(EmbedSessionPlatform.EmbedSessionPlatformSerializer))]
 [Serializable]
-public readonly record struct QuoteResponseQuotesItemType : IStringEnum
+public readonly record struct EmbedSessionPlatform : IStringEnum
 {
-    public static readonly QuoteResponseQuotesItemType Tpl = new(Values.Tpl);
+    public static readonly EmbedSessionPlatform Web = new(Values.Web);
 
-    public static readonly QuoteResponseQuotesItemType Comprehensive = new(Values.Comprehensive);
+    public static readonly EmbedSessionPlatform Webview = new(Values.Webview);
 
-    public QuoteResponseQuotesItemType(string value)
+    public EmbedSessionPlatform(string value)
     {
         Value = value;
     }
@@ -25,9 +25,9 @@ public readonly record struct QuoteResponseQuotesItemType : IStringEnum
     /// <summary>
     /// Create a string enum with the given value.
     /// </summary>
-    public static QuoteResponseQuotesItemType FromCustom(string value)
+    public static EmbedSessionPlatform FromCustom(string value)
     {
-        return new QuoteResponseQuotesItemType(value);
+        return new EmbedSessionPlatform(value);
     }
 
     public bool Equals(string? other)
@@ -43,20 +43,19 @@ public readonly record struct QuoteResponseQuotesItemType : IStringEnum
         return Value;
     }
 
-    public static bool operator ==(QuoteResponseQuotesItemType value1, string value2) =>
+    public static bool operator ==(EmbedSessionPlatform value1, string value2) =>
         value1.Value.Equals(value2);
 
-    public static bool operator !=(QuoteResponseQuotesItemType value1, string value2) =>
+    public static bool operator !=(EmbedSessionPlatform value1, string value2) =>
         !value1.Value.Equals(value2);
 
-    public static explicit operator string(QuoteResponseQuotesItemType value) => value.Value;
+    public static explicit operator string(EmbedSessionPlatform value) => value.Value;
 
-    public static explicit operator QuoteResponseQuotesItemType(string value) => new(value);
+    public static explicit operator EmbedSessionPlatform(string value) => new(value);
 
-    internal class QuoteResponseQuotesItemTypeSerializer
-        : JsonConverter<QuoteResponseQuotesItemType>
+    internal class EmbedSessionPlatformSerializer : JsonConverter<EmbedSessionPlatform>
     {
-        public override QuoteResponseQuotesItemType Read(
+        public override EmbedSessionPlatform Read(
             ref Utf8JsonReader reader,
             Type typeToConvert,
             JsonSerializerOptions options
@@ -67,19 +66,19 @@ public readonly record struct QuoteResponseQuotesItemType : IStringEnum
                 ?? throw new global::System.Exception(
                     "The JSON value could not be read as a string."
                 );
-            return new QuoteResponseQuotesItemType(stringValue);
+            return new EmbedSessionPlatform(stringValue);
         }
 
         public override void Write(
             Utf8JsonWriter writer,
-            QuoteResponseQuotesItemType value,
+            EmbedSessionPlatform value,
             JsonSerializerOptions options
         )
         {
             writer.WriteStringValue(value.Value);
         }
 
-        public override QuoteResponseQuotesItemType ReadAsPropertyName(
+        public override EmbedSessionPlatform ReadAsPropertyName(
             ref Utf8JsonReader reader,
             Type typeToConvert,
             JsonSerializerOptions options
@@ -90,12 +89,12 @@ public readonly record struct QuoteResponseQuotesItemType : IStringEnum
                 ?? throw new global::System.Exception(
                     "The JSON property name could not be read as a string."
                 );
-            return new QuoteResponseQuotesItemType(stringValue);
+            return new EmbedSessionPlatform(stringValue);
         }
 
         public override void WriteAsPropertyName(
             Utf8JsonWriter writer,
-            QuoteResponseQuotesItemType value,
+            EmbedSessionPlatform value,
             JsonSerializerOptions options
         )
         {
@@ -109,8 +108,8 @@ public readonly record struct QuoteResponseQuotesItemType : IStringEnum
     [Serializable]
     public static class Values
     {
-        public const string Tpl = "TPL";
+        public const string Web = "web";
 
-        public const string Comprehensive = "Comprehensive";
+        public const string Webview = "webview";
     }
 }

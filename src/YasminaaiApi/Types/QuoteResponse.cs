@@ -4,6 +4,9 @@ using YasminaaiApi.Core;
 
 namespace YasminaaiApi;
 
+/// <summary>
+/// The quote request as stored by Yasmina. It echoes the values you sent — so a stored response is enough to re-render the customer's page later — and adds the top-level `id` and the `quotes` array of provider offers. Policy issuance points back at one exact selection inside this response: the top-level `id`, one `quotes[].quote_reference_id`, one `quotes[].prices[].quote_price_id` from that same quote, and the `quote_benefit_id` of each paid benefit the customer chose.
+/// </summary>
 [Serializable]
 public record QuoteResponse : IJsonOnDeserialized
 {
@@ -12,10 +15,46 @@ public record QuoteResponse : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// The owner’s national ID or Iqama ID
+    /// Yasmina's identifier for this quote request. Send it as `quote_request_id` when issuing a policy, and use it with the Show Quote and Delete Quote APIs.
+    /// </summary>
+    [JsonPropertyName("id")]
+    public int? Id { get; set; }
+
+    /// <summary>
+    /// One entry per offer returned by the insurance providers. Empty when no provider priced this vehicle and driver combination.
+    /// </summary>
+    [JsonPropertyName("quotes")]
+    public IEnumerable<CompanyQuote>? Quotes { get; set; }
+
+    /// <summary>
+    /// Your client identifier. The same value on every quote request you create.
+    /// </summary>
+    [JsonPropertyName("client_id")]
+    public string? ClientId { get; set; }
+
+    /// <summary>
+    /// The five vehicle photos once uploaded, keyed by position. `null` until the Upload Vehicle Photos API is called.
+    /// </summary>
+    [JsonPropertyName("attachments")]
+    public QuoteResponseAttachments? Attachments { get; set; }
+
+    /// <summary>
+    /// When the quote request was made. Read it together with `quotes[].quote_expiry_date` when deciding whether to re-quote.
+    /// </summary>
+    [JsonPropertyName("created_at")]
+    public DateTime? CreatedAt { get; set; }
+
+    /// <summary>
+    /// When the record last changed, for example after vehicle photos were uploaded.
+    /// </summary>
+    [JsonPropertyName("updated_at")]
+    public DateTime? UpdatedAt { get; set; }
+
+    /// <summary>
+    /// The owner's national ID (starts with 1) or Iqama ID (starts with 2), echoed from the request.
     /// </summary>
     [JsonPropertyName("owner_id")]
-    public int? OwnerId { get; set; }
+    public string? OwnerId { get; set; }
 
     /// <summary>
     /// The owner's phone number
@@ -24,22 +63,40 @@ public record QuoteResponse : IJsonOnDeserialized
     public string? Phone { get; set; }
 
     /// <summary>
-    /// The owner's birthdate. Hijri for Saudi nationals, Gregorian for others
+    /// The owner's birthdate. Hijri for Saudi nationals, Gregorian for others. Null for a company buyer, whose drivers carry their own
     /// </summary>
     [JsonPropertyName("birthdate")]
     public DateOnly? Birthdate { get; set; }
 
     /// <summary>
-    /// The car sequence number from 9 digits
+    /// The car sequence number, 5 to 10 digits
     /// </summary>
     [JsonPropertyName("car_sequence_number")]
     public int? CarSequenceNumber { get; set; }
 
     /// <summary>
-    /// Custom car number for newly imported cars (present when `custom_number` was used in the request)
+    /// Customs card number for an imported vehicle. Present when custom_number was used in the request.
     /// </summary>
     [JsonPropertyName("custom_number")]
     public string? CustomNumber { get; set; }
+
+    /// <summary>
+    /// Vehicle maker code used to register a customs-card vehicle.
+    /// </summary>
+    [JsonPropertyName("maker_code")]
+    public int? MakerCode { get; set; }
+
+    /// <summary>
+    /// Vehicle model code used to register a customs-card vehicle.
+    /// </summary>
+    [JsonPropertyName("model_code")]
+    public int? ModelCode { get; set; }
+
+    /// <summary>
+    /// Vehicle body-type code used to register a customs-card vehicle.
+    /// </summary>
+    [JsonPropertyName("body_type_code")]
+    public int? BodyTypeCode { get; set; }
 
     /// <summary>
     /// Whether it was a car transfer or not
@@ -72,34 +129,16 @@ public record QuoteResponse : IJsonOnDeserialized
     public IEnumerable<QuoteResponseDriversItem>? Drivers { get; set; }
 
     /// <summary>
-    /// An array representing each insurance company quote. Each item has the company name, the prices, and the benefits.
+    /// The owner's email, echoed from the request.
     /// </summary>
-    [JsonPropertyName("quotes")]
-    public IEnumerable<QuoteResponseQuotesItem>? Quotes { get; set; }
+    [JsonPropertyName("email")]
+    public string? Email { get; set; }
 
     /// <summary>
-    /// Your own client ID
+    /// The current owner's ID on an ownership transfer. Filled with `owner_id` when `is_ownership_transfer` is false.
     /// </summary>
-    [JsonPropertyName("client_id")]
-    public string? ClientId { get; set; }
-
-    /// <summary>
-    /// In case of an update on this quote, this date will change
-    /// </summary>
-    [JsonPropertyName("updated_at")]
-    public DateTime? UpdatedAt { get; set; }
-
-    /// <summary>
-    /// When was the quote requested
-    /// </summary>
-    [JsonPropertyName("created_at")]
-    public DateTime? CreatedAt { get; set; }
-
-    /// <summary>
-    /// Yasmina ID for the quote. You can use it to delete items or showing it again to the customer
-    /// </summary>
-    [JsonPropertyName("id")]
-    public int? Id { get; set; }
+    [JsonPropertyName("current_car_owner_id")]
+    public string? CurrentCarOwnerId { get; set; }
 
     [JsonIgnore]
     public ReadOnlyAdditionalProperties AdditionalProperties { get; private set; } = new();

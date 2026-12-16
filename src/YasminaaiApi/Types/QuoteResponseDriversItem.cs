@@ -12,13 +12,13 @@ public record QuoteResponseDriversItem : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// Driver's national ID (10 digits starting with 1, 2, or 7)
+    /// Driver's national ID (starts with 1) or Iqama ID (starts with 2). Must be exactly 10 digits.
     /// </summary>
     [JsonPropertyName("owner_id")]
     public string? OwnerId { get; set; }
 
     /// <summary>
-    /// Driver's birthdate in YYYY-MM-DD format
+    /// Driver's birthdate in YYYY-MM-DD format, echoed from the request. Hijri for a national ID (starts with 1), Gregorian for an Iqama ID (starts with 2).
     /// </summary>
     [JsonPropertyName("birthdate")]
     public DateOnly? Birthdate { get; set; }

@@ -1,6 +1,6 @@
 # Yasminaai C# Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2FYasminaAI%2Fmotor-dotnet-sdk)
+[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Yasminaai%2FC%23)
 [![nuget shield](https://img.shields.io/nuget/v/Yasmina.Motor.DotNet)](https://nuget.org/packages/Yasmina.Motor.DotNet)
 
 The Yasminaai C# library provides convenient access to the Yasminaai APIs from C#.
@@ -34,7 +34,7 @@ dotnet add package Yasmina.Motor.DotNet
 
 ## Reference
 
-A full reference for this library is available [here](https://github.com/YasminaAI/motor-dotnet-sdk/blob/HEAD/./reference.md).
+A full reference for this library is available [here](./reference.md).
 
 ## Usage
 
@@ -47,11 +47,24 @@ var client = new YasminaaiApiClient("TOKEN");
 await client.Quotes.RequestQuotesAsync(
     new PostQuoteRequestsRequest
     {
-        Otp = "123456",
-        OwnerId = "owner_id",
-        Phone = "phone",
-        Birthdate = new DateOnly(2023, 1, 15),
-        CarEstimatedCost = 1.1,
+        Otp = "1234",
+        OwnerId = "7001234567",
+        AuthorizedPersonId = "1012345678",
+        Email = "fleet@example.com",
+        Phone = "0500000000",
+        CarSequenceNumber = "123456789",
+        IsOwnershipTransfer = false,
+        CarEstimatedCost = 45000,
+        CarModelYear = 2024,
+        Drivers = new List<PostQuoteRequestsRequestDriversItem>()
+        {
+            new PostQuoteRequestsRequestDriversItem
+            {
+                OwnerId = "2345678901",
+                Birthdate = new DateOnly(1990, 3, 15),
+                DrivingPercentage = 100,
+            },
+        },
     }
 );
 ```

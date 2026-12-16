@@ -19,7 +19,7 @@ public record PostQuoteOtpRequest
     public required string Phone { get; set; }
 
     /// <summary>
-    /// National ID or Iqama ID of the car owner (10 digits)
+    /// National ID or Iqama ID of the car owner (10 digits). For a company buyer, the authorized person's ID: they receive and enter the code.
     /// </summary>
     [JsonPropertyName("owner_id")]
     public required string OwnerId { get; set; }

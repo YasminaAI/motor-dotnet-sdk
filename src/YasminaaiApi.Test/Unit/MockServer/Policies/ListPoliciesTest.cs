@@ -17,24 +17,37 @@ public class ListPoliciesTest : BaseMockServerTest
               "current_page": 1,
               "data": [
                 {
-                  "id": 1,
+                  "id": 1234,
+                  "status": 1,
+                  "price": 6770.51,
+                  "product_id": 6,
+                  "provider_policy_id": "P/219/5515/26/3854847/00",
+                  "provider_policy": "policies/00000000-0000-0000-0000-000000000000.pdf",
+                  "policy_url": "https://<object-storage-host>/<bucket>/policies/00000000-0000-0000-0000-000000000000.pdf",
+                  "invoice_url": "https://<object-storage-host>/<bucket>/policies/00000000-0000-0000-0000-000000000000_invoice.pdf",
+                  "payment_link": "https://portal.yasmina.ai/short/XXXXX",
+                  "redirect_url": "https://your-site.example/insurance-complete?order_id=12345",
+                  "start_date": "2026-10-02",
+                  "expiration_date": "2027-10-01",
+                  "created_at": "2026-10-01T08:24:11.000Z",
+                  "purchased_at": "2026-10-01T08:26:58.000Z",
+                  "uploaded_at": "2026-10-01T08:27:12.000Z",
                   "meta_data": {
-                    "key": "value"
-                  },
-                  "start_date": "start_date",
-                  "provider_policy_id": 1,
-                  "provider_policy": "provider_policy",
-                  "order_status": 1,
-                  "approval_status": 1,
-                  "end_date": "end_date",
-                  "is_claimed": true,
-                  "created_at": "created_at",
-                  "uploaded_at": "2024-01-15T09:30:00.000Z",
-                  "updated_at": "updated_at",
-                  "client_id": "client_id",
-                  "canceled_at": "canceled_at",
-                  "invoice": "invoice",
-                  "cancellation_document": "cancellation_document"
+                    "insurance_type": "Comprehensive",
+                    "insurance_company": "Malath",
+                    "quote_request_id": 999,
+                    "quote_reference_id": "00000000-0000-0000-0000-000000000000",
+                    "quote_price_id": "00000000-0000-0000-0000-000000000000",
+                    "quote_expiry_date": "2026-10-02T00:14:23.000Z",
+                    "policy_start_date": "2026-10-02",
+                    "new_owner_id": "1xxxxxxxxx",
+                    "previous_owner_id": "7xxxxxxxxx",
+                    "car_sequence_number": 123456789,
+                    "iban": "SAxxxxxxxxxxxxxxxxxxxxxx",
+                    "benefits": [
+                      "benefits"
+                    ]
+                  }
                 }
               ],
               "first_page_url": "first_page_url",

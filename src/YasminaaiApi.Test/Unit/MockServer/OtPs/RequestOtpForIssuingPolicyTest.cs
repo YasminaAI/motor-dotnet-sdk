@@ -18,7 +18,8 @@ public class RequestOtpForIssuingPolicyTest : BaseMockServerTest
               "owner_id": "1012345678",
               "quote_request_id": 123,
               "quote_reference_id": "550e8400-e29b-41d4-a716-446655440000",
-              "quote_price_id": "550e8400-e29b-41d4-a716-446655440001"
+              "quote_price_id": "550e8400-e29b-41d4-a716-446655440001",
+              "iban": "SA0380000000608010167519"
             }
             """;
 
@@ -43,6 +44,7 @@ public class RequestOtpForIssuingPolicyTest : BaseMockServerTest
                     QuoteRequestId = 123,
                     QuoteReferenceId = "550e8400-e29b-41d4-a716-446655440000",
                     QuotePriceId = "550e8400-e29b-41d4-a716-446655440001",
+                    Iban = "SA0380000000608010167519",
                 }
             )
         );

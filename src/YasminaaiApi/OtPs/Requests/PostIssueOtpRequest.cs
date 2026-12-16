@@ -42,6 +42,12 @@ public record PostIssueOtpRequest
     [JsonPropertyName("quote_price_id")]
     public required string QuotePriceId { get; set; }
 
+    /// <summary>
+    /// The customer's Saudi IBAN: SA followed by 22 alphanumeric characters, no spaces. It must be a valid Saudi IBAN (correct check digits), so made-up values are rejected. It is sent to the insurance provider with the payment OTP request and used to transfer claim settlements and refunds to the customer; the account is never charged.
+    /// </summary>
+    [JsonPropertyName("iban")]
+    public required string Iban { get; set; }
+
     /// <inheritdoc />
     public override string ToString()
     {

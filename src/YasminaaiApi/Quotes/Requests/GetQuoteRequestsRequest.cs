@@ -7,6 +7,12 @@ namespace YasminaaiApi;
 public record GetQuoteRequestsRequest
 {
     /// <summary>
+    /// Returns only the quote requests of this owner: the `owner_id` you sent when you requested the quotes.
+    /// </summary>
+    [JsonIgnore]
+    public string? OwnerId { get; set; }
+
+    /// <summary>
     /// Inclusive lower bound for quote request creation date.
     /// </summary>
     [JsonIgnore]

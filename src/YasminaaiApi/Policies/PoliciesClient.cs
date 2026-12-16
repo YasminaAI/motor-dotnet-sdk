@@ -178,7 +178,7 @@ public partial class PoliciesClient : IPoliciesClient
                 {
                     case 401:
                         throw new UnauthorizedError(
-                            JsonUtils.Deserialize<object>(responseBody),
+                            JsonUtils.Deserialize<UnauthorizedErrorBody>(responseBody),
                             rawResponse: new YasminaaiApi.RawResponse()
                             {
                                 StatusCode = response.Raw.StatusCode,
@@ -279,7 +279,7 @@ public partial class PoliciesClient : IPoliciesClient
                 {
                     case 401:
                         throw new UnauthorizedError(
-                            JsonUtils.Deserialize<object>(responseBody),
+                            JsonUtils.Deserialize<UnauthorizedErrorBody>(responseBody),
                             rawResponse: new YasminaaiApi.RawResponse()
                             {
                                 StatusCode = response.Raw.StatusCode,
@@ -291,7 +291,7 @@ public partial class PoliciesClient : IPoliciesClient
                         );
                     case 422:
                         throw new UnprocessableEntityError(
-                            JsonUtils.Deserialize<Dictionary<string, object?>>(responseBody),
+                            JsonUtils.Deserialize<object>(responseBody),
                             rawResponse: new YasminaaiApi.RawResponse()
                             {
                                 StatusCode = response.Raw.StatusCode,
@@ -369,7 +369,7 @@ public partial class PoliciesClient : IPoliciesClient
     /// await client.Policies.IssuePolicyAsync(
     ///     new PostPoliciesRequest
     ///     {
-    ///         Otp = "123456",
+    ///         Otp = "1234",
     ///         QuoteRequestId = 123,
     ///         QuoteReferenceId = "550e8400-e29b-41d4-a716-446655440000",
     ///         QuotePriceId = "550e8400-e29b-41d4-a716-446655440001",

@@ -15,7 +15,7 @@ public partial class YasminaaiApiClient : IYasminaaiApiClient
                 { "X-Fern-Language", "C#" },
                 { "X-Fern-SDK-Name", "YasminaaiApi" },
                 { "X-Fern-SDK-Version", Version.Current },
-                { "User-Agent", "Yasmina.Motor.DotNet/0.1.0" },
+                { "User-Agent", "Yasmina.Motor.DotNet/0.1.1" },
             }
         );
         foreach (var header in platformHeaders)
@@ -34,12 +34,18 @@ public partial class YasminaaiApiClient : IYasminaaiApiClient
             clientOptionsWithAuth.Headers[header.Key] = header.Value;
         }
         _client = new RawClient(clientOptionsWithAuth);
+        VehicleLookups = new VehicleLookupsClient(_client);
         Quotes = new QuotesClient(_client);
+        EmbedSessions = new EmbedSessionsClient(_client);
         Policies = new PoliciesClient(_client);
         OtPs = new OtPsClient(_client);
     }
 
+    public IVehicleLookupsClient VehicleLookups { get; }
+
     public IQuotesClient Quotes { get; }
+
+    public IEmbedSessionsClient EmbedSessions { get; }
 
     public IPoliciesClient Policies { get; }
 

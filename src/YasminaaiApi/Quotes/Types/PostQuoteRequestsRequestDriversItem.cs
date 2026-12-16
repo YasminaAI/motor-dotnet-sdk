@@ -12,13 +12,13 @@ public record PostQuoteRequestsRequestDriversItem : IJsonOnDeserialized
         new Dictionary<string, JsonElement>();
 
     /// <summary>
-    /// Driver's national ID. Must be 10 digits starting with 1, 2, or 7.
+    /// Driver's national ID (starts with 1 for Saudi nationals) or Iqama ID (starts with 2 for residents). Must be exactly 10 digits.
     /// </summary>
     [JsonPropertyName("owner_id")]
     public required string OwnerId { get; set; }
 
     /// <summary>
-    /// Driver's birthdate in YYYY-MM-DD format.
+    /// Driver's birthdate in YYYY-MM-DD format. The calendar follows this driver's own ID, not the owner's: for a national ID (starts with 1) give the Hijri (Umm al-Qura) date printed on the ID, for example 1410-06-18; for an Iqama ID (starts with 2) give a Gregorian date. A Gregorian year sent for a Saudi ID is rejected as a date in the future.
     /// </summary>
     [JsonPropertyName("birthdate")]
     public required DateOnly Birthdate { get; set; }

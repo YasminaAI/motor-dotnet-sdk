@@ -18,6 +18,9 @@ public partial class OtPsClient : IOtPsClient
         CancellationToken cancellationToken = default
     )
     {
+        var _queryString = new YasminaaiApi.Core.QueryStringBuilder.Builder(capacity: 0)
+            .MergeAdditional(options?.AdditionalQueryParameters)
+            .Build();
         var _headers = await new YasminaaiApi.Core.HeadersBuilder.Builder()
             .Add(_client.Options.Headers)
             .Add(_client.Options.AdditionalHeaders)
@@ -31,6 +34,7 @@ public partial class OtPsClient : IOtPsClient
                     Method = HttpMethod.Post,
                     Path = "quote-otp",
                     Body = request,
+                    QueryString = _queryString,
                     Headers = _headers,
                     ContentType = "application/json",
                     Options = options,
@@ -105,6 +109,9 @@ public partial class OtPsClient : IOtPsClient
         CancellationToken cancellationToken = default
     )
     {
+        var _queryString = new YasminaaiApi.Core.QueryStringBuilder.Builder(capacity: 0)
+            .MergeAdditional(options?.AdditionalQueryParameters)
+            .Build();
         var _headers = await new YasminaaiApi.Core.HeadersBuilder.Builder()
             .Add(_client.Options.Headers)
             .Add(_client.Options.AdditionalHeaders)
@@ -118,6 +125,7 @@ public partial class OtPsClient : IOtPsClient
                     Method = HttpMethod.Post,
                     Path = "issue-otp",
                     Body = request,
+                    QueryString = _queryString,
                     Headers = _headers,
                     ContentType = "application/json",
                     Options = options,

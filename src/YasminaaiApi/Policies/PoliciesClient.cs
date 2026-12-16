@@ -18,6 +18,9 @@ public partial class PoliciesClient : IPoliciesClient
         CancellationToken cancellationToken = default
     )
     {
+        var _queryString = new YasminaaiApi.Core.QueryStringBuilder.Builder(capacity: 0)
+            .MergeAdditional(options?.AdditionalQueryParameters)
+            .Build();
         var _headers = await new YasminaaiApi.Core.HeadersBuilder.Builder()
             .Add(_client.Options.Headers)
             .Add(_client.Options.AdditionalHeaders)
@@ -33,6 +36,7 @@ public partial class PoliciesClient : IPoliciesClient
                         "policies/{0}",
                         ValueConvert.ToPathParameterString(request.CarPolicy)
                     ),
+                    QueryString = _queryString,
                     Headers = _headers,
                     Options = options,
                 },
@@ -214,6 +218,9 @@ public partial class PoliciesClient : IPoliciesClient
         CancellationToken cancellationToken = default
     )
     {
+        var _queryString = new YasminaaiApi.Core.QueryStringBuilder.Builder(capacity: 0)
+            .MergeAdditional(options?.AdditionalQueryParameters)
+            .Build();
         var _headers = await new YasminaaiApi.Core.HeadersBuilder.Builder()
             .Add(_client.Options.Headers)
             .Add(_client.Options.AdditionalHeaders)
@@ -227,6 +234,7 @@ public partial class PoliciesClient : IPoliciesClient
                     Method = HttpMethod.Post,
                     Path = "policies",
                     Body = request,
+                    QueryString = _queryString,
                     Headers = _headers,
                     ContentType = "application/json",
                     Options = options,

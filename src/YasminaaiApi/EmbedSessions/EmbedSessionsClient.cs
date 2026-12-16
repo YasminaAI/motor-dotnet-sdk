@@ -18,6 +18,9 @@ public partial class EmbedSessionsClient : IEmbedSessionsClient
         CancellationToken cancellationToken = default
     )
     {
+        var _queryString = new YasminaaiApi.Core.QueryStringBuilder.Builder(capacity: 0)
+            .MergeAdditional(options?.AdditionalQueryParameters)
+            .Build();
         var _headers = await new YasminaaiApi.Core.HeadersBuilder.Builder()
             .Add(_client.Options.Headers)
             .Add(_client.Options.AdditionalHeaders)
@@ -31,6 +34,7 @@ public partial class EmbedSessionsClient : IEmbedSessionsClient
                     Method = HttpMethod.Post,
                     Path = "embed-sessions",
                     Body = request,
+                    QueryString = _queryString,
                     Headers = _headers,
                     ContentType = "application/json",
                     Options = options,
@@ -131,6 +135,9 @@ public partial class EmbedSessionsClient : IEmbedSessionsClient
         CancellationToken cancellationToken = default
     )
     {
+        var _queryString = new YasminaaiApi.Core.QueryStringBuilder.Builder(capacity: 0)
+            .MergeAdditional(options?.AdditionalQueryParameters)
+            .Build();
         var _headers = await new YasminaaiApi.Core.HeadersBuilder.Builder()
             .Add(_client.Options.Headers)
             .Add(_client.Options.AdditionalHeaders)
@@ -146,6 +153,7 @@ public partial class EmbedSessionsClient : IEmbedSessionsClient
                         "embed-sessions/{0}",
                         ValueConvert.ToPathParameterString(request.Id)
                     ),
+                    QueryString = _queryString,
                     Headers = _headers,
                     Options = options,
                 },
@@ -247,6 +255,9 @@ public partial class EmbedSessionsClient : IEmbedSessionsClient
         CancellationToken cancellationToken = default
     )
     {
+        var _queryString = new YasminaaiApi.Core.QueryStringBuilder.Builder(capacity: 0)
+            .MergeAdditional(options?.AdditionalQueryParameters)
+            .Build();
         var _headers = await new YasminaaiApi.Core.HeadersBuilder.Builder()
             .Add(_client.Options.Headers)
             .Add(_client.Options.AdditionalHeaders)
@@ -260,6 +271,7 @@ public partial class EmbedSessionsClient : IEmbedSessionsClient
                 "embed-sessions/{0}/photos",
                 ValueConvert.ToPathParameterString(request.Id)
             ),
+            QueryString = _queryString,
             Headers = _headers,
             Options = options,
         };

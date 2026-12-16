@@ -1,11 +1,8 @@
 {
   "cliVersion": "5.252.0",
   "generatorName": "fernapi/fern-csharp-sdk",
-  "generatorVersion": "2.68.2",
-  "originGitCommit": "096a483a90369a4706a0d8ef5b458e34a316b662",
-  "originGitCommitIsDirty": false,
-  "invokedBy": "ci",
-  "requestedVersion": "0.1.1",
-  "ciProvider": "github",
-  "sdkVersion": "0.1.1"
+  "generatorVersion": "2.96.1",
+  "invokedBy": "manual",
+  "requestedVersion": "0.1.2",
+  "sdkVersion": "0.1.2"
 }

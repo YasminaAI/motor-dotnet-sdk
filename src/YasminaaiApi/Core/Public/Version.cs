@@ -3,5 +3,5 @@ namespace YasminaaiApi;
 [Serializable]
 internal class Version
 {
-    public const string Current = "0.1.1";
+    public const string Current = "0.1.2";
 }
